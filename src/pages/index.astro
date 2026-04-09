@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog")).sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+---
+<BaseLayout>
+  <div class="hero">
+    <img src="/images/hero.jpg" alt="Car detailing" class="hero-img" />
+    <div class="hero-content">
+      <h1>VOKRA</h1>
+      <p class="tagline">The Detail Standard</p>
+      <p class="subtitle">Expert car detailing guides, honest product reviews, and pro tips to keep your ride looking showroom fresh.</p>
+      <span class="hero-badge">HONEST REVIEWS ONLY</span>
+    </div>
+  </div>
+  <h2 style="margin-bottom:1rem;">Latest Articles</h2>
+  <ul class="post-list">
+    {posts.map(post => (
+      <li class="post-card">
+        <a href={"/blog/" + post.id}>{post.data.title}</a>
+        <div class="date">{post.data.date}</div>
+        <div class="excerpt">{post.data.description}</div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
