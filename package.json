@@ -1,0 +1,20 @@
+{
+  "name": "vokra-studio",
+  "version": "1.0.0",
+  "description": "Vokra — The Detail Standard. Open-source car-detailing guides and product comparisons, built with Astro.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": ["car-detailing", "astro", "static-site", "mdx", "car-care"],
+  "author": "Ivan Ariel Mercado",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/sitemap": "^3.7.2",
+    "astro": "^6.1.5"
+  }
+}
