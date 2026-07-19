@@ -13,7 +13,8 @@ const { Content } = await render(post);
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
     <h1>{post.data.title}</h1>
-    <p style="font-size:0.85rem;color:#8b949e;margin-bottom:2rem;">{post.data.date} - {post.data.readTime || "5 min read"}</p>
+    <p style="font-size:0.85rem;color:#8b949e;margin-bottom:1.2rem;">{post.data.date} - {post.data.readTime || "5 min read"}</p>
+    <p class="affiliate-banner">Some links below are affiliate links. If you buy through them, Vokra may earn a small commission — at no extra cost to you. We only recommend gear we'd actually use. <a href="/disclosure">Learn more</a>.</p>
     <Content />
   </article>
 </BaseLayout>

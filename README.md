@@ -10,11 +10,12 @@ content site.
 
 ## What's here
 
-- **7+ detailing guides & comparisons** (ceramic coating, foam cannons,
-  microfiber towels, clay bar how-tos, product versus articles) written in MDX
+- **7 in-depth detailing guides & comparisons** (ceramic coatings, foam cannons,
+  microfiber towels, clay-bar how-tos, brand and product versus articles) in MDX
+- **Reusable `ProductCard` component** for consistent affiliate product blocks
+- **FTC-compliant** affiliate disclosure + privacy policy pages
 - **Astro** static site — zero database, zero hosting cost, free SSL
-- **GitHub Actions** pipeline that auto-builds and deploys on every push
-- `add_articles.py` — a small helper script for scaffolding new article stubs
+- Static output in `./dist` — deploy to any static host (GitHub Pages, Cloudflare Pages, Netlify)
 
 ## Tech stack
 
@@ -23,8 +24,7 @@ content site.
 | Framework    | [Astro](https://astro.build) 6  |
 | Content      | MDX (`@astrojs/mdx`)            |
 | SEO          | `@astrojs/sitemap`             |
-| Hosting      | GitHub Pages + custom domain    |
-| CI/CD        | GitHub Actions                  |
+| Hosting      | Static — GitHub Pages / Cloudflare Pages |
 
 ## Run it locally
 
@@ -38,18 +38,21 @@ npm run preview  # preview the built site
 ## Project layout
 
 ```
-src/content/blog/   # the articles (MDX)
-src/layouts/        # BaseLayout + BlogPost
-src/pages/          # home, blog index, about, dynamic [slug]
-public/             # images, CNAME
-add_articles.py     # article scaffolding helper
+src/content/blog/       # the articles (MDX)
+src/components/          # ProductCard.astro (reusable affiliate card)
+src/layouts/            # BaseLayout + BlogPost
+src/pages/              # home, blog index, about, disclosure, privacy, dynamic [slug]
+src/styles/             # global.css
+public/                 # images, CNAME
 ```
 
-## Roadmap
+## Affiliate configuration
 
-See [`PLAN.md`](./PLAN.md) and [`TODO.md`](./TODO.md) for the content and growth
-plan. Near term: expand the guide library, interlink for SEO, and keep the build
-pipeline fully hands-off.
+Affiliate links are generated in one place. Open
+[`src/components/ProductCard.astro`](./src/components/ProductCard.astro) and set
+`AFFILIATE_TAG` to your approved Amazon Associates tag — every product link on the
+site updates automatically. Links render with `rel="sponsored nofollow noopener"`
+and every article carries a visible affiliate-disclosure banner.
 
 ## License
 
