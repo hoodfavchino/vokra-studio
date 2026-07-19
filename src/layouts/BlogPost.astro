@@ -1,0 +1,11 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+const { frontmatter } = Astro.props;
+---
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <article>
+    <h1>{frontmatter.title}</h1>
+    <p style="font-size:0.85rem;color:#8b949e;margin-bottom:2rem;">{frontmatter.date} - {frontmatter.readTime || "5 min read"}</p>
+    <slot />
+  </article>
+</BaseLayout>

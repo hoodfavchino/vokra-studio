@@ -1,0 +1,27 @@
+---
+// Reusable affiliate product card.
+// Swap AFFILIATE_TAG once your Amazon Associates account is approved — this is the
+// single source of truth for the tag across the whole site.
+const AFFILIATE_TAG = "vokrastudio-20";
+
+interface Props {
+  name: string;
+  rating?: number;   // 1-5
+  price?: string;
+  query: string;     // Amazon search query for this product
+  badge?: string;    // e.g. "Best Overall", "Budget Pick"
+}
+
+const { name, rating = 5, price, query, badge } = Astro.props;
+const href = `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${AFFILIATE_TAG}`;
+const full = Math.max(0, Math.min(5, Math.round(rating)));
+const stars = "★".repeat(full) + "☆".repeat(5 - full);
+---
+<div class="product-box">
+  {badge && <span class="product-badge">{badge}</span>}
+  <h3>{name}</h3>
+  <div class="rating">{stars} {rating}/5</div>
+  {price && <p class="price">{price}</p>}
+  <slot />
+  <a class="cta-button" href={href} target="_blank" rel="sponsored nofollow noopener">Check price on Amazon →</a>
+</div>

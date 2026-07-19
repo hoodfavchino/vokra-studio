@@ -1,0 +1,36 @@
+---
+const { title, description } = Astro.props;
+import "../styles/global.css";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description || "Vokra - Expert car detailing guides and product reviews."} />
+  <title>{title ? title + " | Vokra" : "Vokra - The Detail Standard"}</title>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">VOKRA</a>
+      <div class="links">
+        <a href="/blog">Articles</a>
+        <a href="/about">About</a>
+      </div>
+    </nav>
+    <slot />
+    <footer>
+      <p class="disclosure-note">Vokra is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog">Articles</a>
+        <a href="/about">About</a>
+        <a href="/disclosure">Affiliate Disclosure</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+      <p>&copy; 2026 Vokra. The Detail Standard.</p>
+    </footer>
+  </div>
+</body>
+</html>
